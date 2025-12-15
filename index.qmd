@@ -1,0 +1,55 @@
+---
+title: "HW2"
+format: html
+editor: visual
+---
+
+# Previous steps
+
+1.  Create GitHub repo for this homework.
+2.  Clone the repo locally.
+3.  Prepare your code for the homework on that repo.
+4.  Download the file "hollywood.graphml"
+5.  You can open the file locally using.
+
+```{r}
+set.seed(1111)
+
+library(igraph)
+actors=read_graph("hollywood.graphml",format='graphml')
+```
+
+As you see, you have:
+
+```{r}
+summary(actors)
+```
+
+the graph "actors" is an undirected network. Two actors are connected if they ever acted in the same film. The network is weighted, that is, the link/edge informs how many times they have been together in a film.
+
+You can the network here:
+
+```{r}
+library(ggraph)
+ggraph(graph = actors) +
+  geom_edge_link(
+    aes(label = weight), # Use weight for both label and width
+    alpha = 0.5,
+    label_size = 2.5,
+    angle_calc = 'along' # Optional: Draws the label along the edge line
+  ) +
+  geom_node_text(
+    aes(label = name, color = as.factor(wonOscar)),
+    repel = TRUE
+  ) +
+  scale_color_manual(values = c('red', 'blue')) +
+  theme_graph()
+```
+
+# TO DO
+
+1.  Re read the graph from GitHub (cloud)
+2.  Compute node central measures: eigen_centrality, closeness, betweenness.
+3.  Prepare a correlation plot with previous measures, and **comment** the result.
+4.  Answer: Is it possible communities are present? Support your answer with computations.
+5.  IF the presence of communities is possible, compute the communities using Girvan-Newman and Louvain algorithms. Plot the best result.
